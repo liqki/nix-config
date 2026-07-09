@@ -28,19 +28,27 @@
           icon_theme = "default";
         };
       };
-      # providers = {
-      #   "@mblode/store.raycast.google-search:index" = {
-      #     enable = true;
-      #     rememberSearchHistory = false;
-      #   };
-      # };
+      # TODO: providers are not working atm
+      providers = {
+        "@mblode/store.raycast.google-search" = {
+          preferences = {
+            rememberSearchHistory = false;
+          };
+        };
+
+        "@ShyAssassin/vicinae-extension-vscode-recents-0" = {
+          preferences = {
+            alias = "vs";
+          };
+        };
+      };
     };
 
     extensions = with inputs.vicinae-extensions.packages.${pkgs.stdenv.hostPlatform.system}; [
       # bluetooth
       nix
       port-killer
-      vscode-recents
+      # vscode-recents
     ];
   };
 }

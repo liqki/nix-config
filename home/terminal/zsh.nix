@@ -17,7 +17,6 @@
       ll = "ls -lah";
       ".." = "cd ..";
       rebuild = "sudo nixos-rebuild switch --flake ~/.dotfiles#$(hostname)";
-      dev = "devenv shell";
     };
 
     initContent = ''
@@ -40,6 +39,8 @@
 
       # use rbw's ssh-agent socket for ssh-agent
       export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/rbw/ssh-agent-socket"
+
+      eval "$(direnv hook zsh)"
     '';
 
     plugins = with pkgs; [
