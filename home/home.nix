@@ -2,11 +2,13 @@
 
 {
   imports = [
+    inputs.catppuccin.homeModules.catppuccin
     inputs.nix-private.homeModules.nix-private
     inputs.plasma-manager.homeModules.plasma-manager
     inputs.zen-browser.homeModules.twilight
 
     ./terminal
+    ./catppuccin.nix
     ./git.nix
     ./packages.nix
     ./plasma.nix

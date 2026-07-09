@@ -9,6 +9,8 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    catppuccin.url = "github:catppuccin/nix/release-26.05";
+
     # secrets and private configuration stored in a private flake
     nix-private = {
       url = "git+ssh://git@github.com/liqki/nix-private?ref=main";

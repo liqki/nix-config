@@ -8,7 +8,6 @@
     nerd-fonts.fira-code
   ];
 
-  # TODO: Catppuccin VS Code + TMUX theme (catppuccin-nix) (commit vorher)
   programs.vscode = {
     enable = true;
     mutableExtensionsDir = false;
@@ -23,9 +22,7 @@
       ];
 
       userSettings = {
-        # personal settings
-        "workbench.colorTheme" = "Atomize";
-        "workbench.iconTheme" = "vscode-icons";
+        # personal settings (theme is managed via cattpuccin module)
         "explorer.confirmDragAndDrop" = false;
         "editor.stickyScroll.enabled" = false;
 
@@ -62,8 +59,6 @@
       };
 
       extensions = with pkgs.vscode-extensions; [
-        emroussel.atomize-atom-one-dark-theme
-        vscode-icons-team.vscode-icons
         esbenp.prettier-vscode
         jnoortheen.nix-ide
       ];

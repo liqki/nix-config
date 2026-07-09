@@ -52,7 +52,5 @@
 
       general.live_config_reload = true;
     };
-
-    theme = "catppuccin_mocha";
   };
 }
