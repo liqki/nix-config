@@ -23,6 +23,15 @@ in
       default = "leon";
     };
 
+    fullName = mkOption {
+      type = types.str;
+      default = "Leon";
+    };
+
+    hashedPassword = mkOption {
+      type = types.str;
+    };
+
     specialArgs = mkOption {
       type = with types; attrsOf anything;
       default = { };
@@ -50,7 +59,7 @@ in
     };
     specialArgs = {
       inherit inputs;
-      inherit (config) primaryUser;
+      inherit (config) primaryUser fullName hashedPassword;
     };
   };
 }

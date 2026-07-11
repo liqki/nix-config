@@ -1,9 +1,12 @@
 {
   flake.modules.nixos.users =
-    { config, primaryUser, ... }:
-    let
-      passwordSecret = "users/${primaryUser}/password";
-    in
+    {
+      config,
+      primaryUser,
+      fullName,
+      hashedPassword,
+      ...
+    }:
     {
       users = {
         mutableUsers = false;
@@ -11,6 +14,7 @@
         users = {
           ${primaryUser} = {
             isNormalUser = true;
+            description = fullName;
             uid = 1000;
 
             group = primaryUser;
@@ -20,9 +24,7 @@
               "networkmanager"
             ];
 
-            # TODO: Add hashed password file using secrets
-            hashedPasswordFile = config.sops.secrets.${passwordSecret}.path;
-            # password = "test";
+            hashedPassword = hashedPassword;
           };
         };
 
