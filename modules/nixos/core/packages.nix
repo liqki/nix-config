@@ -7,6 +7,8 @@
         fastfetch
         git
         sops
+        unzip
+        zip
       ];
     };
 }
