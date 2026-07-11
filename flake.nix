@@ -4,6 +4,13 @@
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
 
+    flake-parts = {
+      url = "github:hercules-ci/flake-parts";
+      inputs.nixpkgs-lib.follows = "nixpkgs";
+    };
+
+    import-tree.url = "github:denful/import-tree";
+
     home-manager = {
       url = "github:nix-community/home-manager/release-26.05";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -12,10 +19,7 @@
     catppuccin.url = "github:catppuccin/nix/release-26.05";
 
     # secrets and private configuration stored in a private flake
-    nix-private = {
-      url = "git+ssh://git@github.com/liqki/nix-private?ref=main";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    nix-private.url = "git+ssh://git@github.com/liqki/nix-private?ref=main";
 
     plasma-manager = {
       url = "github:nix-community/plasma-manager";
@@ -38,18 +42,6 @@
   };
 
   outputs =
-    {
-      self,
-      nixpkgs,
-      home-manager,
-      ...
-    }@inputs:
-    {
-      nixosConfigurations = {
-        nixda = nixpkgs.lib.nixosSystem {
-          specialArgs = { inherit inputs; };
-          modules = [ ./nixos/configuration.nix ];
-        };
-      };
-    };
+    { flake-parts, ... }@inputs:
+    flake-parts.lib.mkFlake { inherit inputs; } (inputs.import-tree ./modules);
 }
