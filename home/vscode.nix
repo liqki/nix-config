@@ -25,12 +25,13 @@
         # personal settings (theme is managed via cattpuccin module)
         "explorer.confirmDragAndDrop" = false;
         "editor.stickyScroll.enabled" = false;
-
         "editor.formatOnSave" = true;
         "editor.defaultFormatter" = "esbenp.prettier-vscode";
         "editor.selectionHighlight" = false;
         "editor.minimap.enabled" = false;
         "editor.fontFamily" = "Fira Code";
+        "workbench.startupEditor" = "none";
+        "git.enableSmartCommit" = true;
 
         # nix language support and formatting
         "[nix]" = {

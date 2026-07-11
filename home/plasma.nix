@@ -17,7 +17,7 @@ in
       wallpaper = wallpaper;
     };
 
-    # TODO: set kscreenlocker wallpaper
+    kscreenlocker.appearance.wallpaper = wallpaper;
 
     fonts = {
       general = {
