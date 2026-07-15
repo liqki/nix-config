@@ -6,7 +6,7 @@
         enable = true;
         settings = {
           user = {
-            name = "liqki";
+            name = config.private.users.${primaryUser}.github_username;
             email = config.private.users.${primaryUser}.email;
           };
 

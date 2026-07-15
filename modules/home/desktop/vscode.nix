@@ -31,6 +31,7 @@
             "editor.fontFamily" = "Fira Code";
             "workbench.startupEditor" = "none";
             "git.enableSmartCommit" = true;
+            "git.confirmSync" = false;
 
             # nix language support and formatting
             "[nix]" = {

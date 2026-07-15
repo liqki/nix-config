@@ -8,6 +8,7 @@
         git
         sops
         unzip
+        usbutils
         zip
       ];
     };
