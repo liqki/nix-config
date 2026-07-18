@@ -33,6 +33,11 @@
             "git.enableSmartCommit" = true;
             "git.confirmSync" = false;
 
+            # language formatting
+            "[terraform]" = {
+              "editor.defaultFormatter" = "hashicorp.terraform";
+            };
+
             # nix language support and formatting
             "[nix]" = {
               "editor.defaultFormatter" = "jnoortheen.nix-ide";
@@ -61,6 +66,7 @@
 
           extensions = with pkgs.vscode-extensions; [
             esbenp.prettier-vscode
+            hashicorp.terraform
             jnoortheen.nix-ide
             mkhl.direnv
           ];
