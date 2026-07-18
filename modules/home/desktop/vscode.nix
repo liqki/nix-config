@@ -65,6 +65,7 @@
           };
 
           extensions = with pkgs.vscode-extensions; [
+            bierner.markdown-preview-github-styles
             esbenp.prettier-vscode
             hashicorp.terraform
             jnoortheen.nix-ide
