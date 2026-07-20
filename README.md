@@ -4,7 +4,7 @@
 
 # NIX DOTFILES
 
-![GitHub Repo stars](https://img.shields.io/github/stars/liqki/nix-config?style=for-the-badge&labelColor=1B2330&color=5277C3) ![Last commit](https://img.shields.io/github/last-commit/liqki/nix-config?style=for-the-badge&labelColor=1B2330&color=5277C3) ![License](https://img.shields.io/static/v1.svg?&label=License&message=MIT&style=for-the-badge&labelColor=1B2330&color=5277C3)
+[![GitHub Repo stars](https://img.shields.io/github/stars/liqki/nix-config?style=for-the-badge&labelColor=1B2330&color=5277C3)](https://github.com/liqki/nix-config) [![Last commit](https://img.shields.io/github/last-commit/liqki/nix-config?style=for-the-badge&labelColor=1B2330&color=5277C3)](https://github.com/liqki/nix-config/commits/main) [![License](https://img.shields.io/static/v1.svg?&label=License&message=MIT&style=for-the-badge&labelColor=1B2330&color=5277C3)](https://github.com/liqki/nix-config/blob/main/LICENSE)
 
 _Configuration files for my NixOS systems._
 
