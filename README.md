@@ -27,6 +27,10 @@ modules/
 flake.nix                   # flake entrypoint
 ```
 
+## Secret Management
+
+Secrets are managed using [sops-nix](https://github.com/mic92/sops-nix). Together with sensitive information that don't require encryption, the secrets are stored in a seperate `nix-private` repo. The repo exposes both Home Manager and NixOS modules and is imported using a flake.
+
 ## Credits
 
 - [GaetanLepage/nix-config](https://github.com/GaetanLepage/nix-config) heavily inspired the structural setup and conversion to the dendritic pattern
