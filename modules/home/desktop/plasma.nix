@@ -22,6 +22,8 @@ flakeArgs: {
 
         kscreenlocker.appearance.wallpaper = wallpaper;
 
+        session.general.askForConfirmationOnLogout = false;
+
         fonts = {
           general = {
             family = "FiraCode Nerd Font";
