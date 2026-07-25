@@ -2,11 +2,6 @@
   flake.modules.homeManager.vscode =
     { pkgs, ... }:
     {
-      home.packages = with pkgs; [
-        nil
-        nixfmt # needed for nix language formatting
-      ];
-
       programs.vscode = {
         enable = true;
         mutableExtensionsDir = false;
