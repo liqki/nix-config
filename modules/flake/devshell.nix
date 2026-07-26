@@ -16,6 +16,8 @@
           nixfmt
           (terraform.withPlugins (
             p: with p; [
+              hashicorp_null
+              hashicorp_external
               bpg_proxmox
             ]
           ))

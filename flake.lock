@@ -99,11 +99,11 @@
         "sops-nix": "sops-nix"
       },
       "locked": {
-        "lastModified": 1785013127,
-        "narHash": "sha256-9RcUh2f3BZ3+65GK0jjTqmt513C4BjAw+03s1Vy93TE=",
+        "lastModified": 1785056238,
+        "narHash": "sha256-Bxp2ntCLepm7UBIiCH+HlW77+tOm+skONnrpP11aCGo=",
         "ref": "main",
-        "rev": "84a8415d299540370bb5273b66b45058d864ed58",
-        "revCount": 12,
+        "rev": "d76b1130455c112b144405789069ae9f75058273",
+        "revCount": 13,
         "type": "git",
         "url": "ssh://git@github.com/liqki/nix-private"
       },
