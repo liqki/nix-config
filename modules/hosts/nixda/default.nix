@@ -1,10 +1,10 @@
-{ config, ... }:
+{ config, inputs, ... }:
 
 {
   nixosHosts.nixda = {
     primaryUser = "leon";
     fullName = "Leon";
-    hashedPassword = "$y$j9T$y1EUixDUXUGDE5VsQnwCQ1$tYbzDQhu5h1UTrt5RQmV/c1Bt5bsFgD0RSjfS7WWeb3";
+    hashedPassword = inputs.nix-private.lib.private.hosts.nixda.password;
     system = "x86_64-linux";
 
     modules = [
@@ -20,6 +20,7 @@
       [ ]
       ++ (with config.flake.modules.homeManager; [
         desktop
+        rbw
       ]);
   };
 }

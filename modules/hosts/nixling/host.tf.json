@@ -1,0 +1,14 @@
+{
+  "hostname": "nixling",
+  "username": "leon",
+  "ipv4": "192.168.178.246",
+  "gateway": "192.168.178.1",
+
+  "provider": "proxmox",
+  "pve_node": "pve-testing",
+  "pve_vm_id": 111,
+  "cpu_cores": 2,
+  "memory": 4096,
+  "disk_size": 32,
+  "pve_ipv4": "192.168.178.246/24"
+}

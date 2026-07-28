@@ -16,5 +16,10 @@
           pinentry = pkgs.pinentry-qt;
         };
       };
+
+      home.sessionVariables = {
+        # use rbw's ssh-agent socket for ssh-agent
+        SSH_AUTH_SOCK = "$XDG_RUNTIME_DIR/rbw/ssh-agent-socket";
+      };
     };
 }

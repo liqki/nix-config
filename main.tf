@@ -57,7 +57,16 @@ resource "proxmox_virtual_environment_vm" "vm" {
     bridge = "vmbr0"
   }
 
-  bios = "ovmf"
+  serial_device {
+    device = "socket"
+  }
+
+  agent {
+    enabled = true
+  }
+
+  machine = "q35"
+  bios    = "ovmf"
   efi_disk {
     datastore_id = "local-zfs"
   }
@@ -67,8 +76,8 @@ resource "proxmox_virtual_environment_vm" "vm" {
 
     ip_config {
       ipv4 {
-        address = each.value.ipv4
-        gateway = "192.168.178.1"
+        address = each.value.pve_ipv4
+        gateway = each.value.gateway
       }
     }
 

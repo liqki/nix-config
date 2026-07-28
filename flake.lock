@@ -19,6 +19,26 @@
         "type": "github"
       }
     },
+    "disko": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1781152676,
+        "narHash": "sha256-RxWs5ND31KzTG7wvMM+PMfUjyNpmIEr999lqNARaM5o=",
+        "owner": "nix-community",
+        "repo": "disko",
+        "rev": "ff8702b4de27f72b4c78573dfb89ec74e36abdf1",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nix-community",
+        "repo": "disko",
+        "type": "github"
+      }
+    },
     "flake-compat": {
       "flake": false,
       "locked": {
@@ -99,11 +119,11 @@
         "sops-nix": "sops-nix"
       },
       "locked": {
-        "lastModified": 1785056238,
-        "narHash": "sha256-Bxp2ntCLepm7UBIiCH+HlW77+tOm+skONnrpP11aCGo=",
+        "lastModified": 1785264235,
+        "narHash": "sha256-XiwwuvcuQvL2nY+S5MeJVmvufT9UigozTKvB9UbWUcg=",
         "ref": "main",
-        "rev": "d76b1130455c112b144405789069ae9f75058273",
-        "revCount": 13,
+        "rev": "1d336476203479786b03c6fbfd976207d61e8eb4",
+        "revCount": 17,
         "type": "git",
         "url": "ssh://git@github.com/liqki/nix-private"
       },
@@ -168,6 +188,7 @@
     "root": {
       "inputs": {
         "catppuccin": "catppuccin",
+        "disko": "disko",
         "flake-parts": "flake-parts",
         "home-manager": "home-manager",
         "import-tree": "import-tree",
