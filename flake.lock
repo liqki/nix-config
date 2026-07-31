@@ -19,6 +19,26 @@
         "type": "github"
       }
     },
+    "disko": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1781152676,
+        "narHash": "sha256-RxWs5ND31KzTG7wvMM+PMfUjyNpmIEr999lqNARaM5o=",
+        "owner": "nix-community",
+        "repo": "disko",
+        "rev": "ff8702b4de27f72b4c78573dfb89ec74e36abdf1",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nix-community",
+        "repo": "disko",
+        "type": "github"
+      }
+    },
     "flake-compat": {
       "flake": false,
       "locked": {
@@ -93,14 +113,17 @@
     },
     "nix-private": {
       "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ],
         "sops-nix": "sops-nix"
       },
       "locked": {
-        "lastModified": 1784146064,
-        "narHash": "sha256-GMImgZ0f5t4PTf4YyrHMKjwLX5d1qIImICvv2lf6wFg=",
+        "lastModified": 1785264235,
+        "narHash": "sha256-XiwwuvcuQvL2nY+S5MeJVmvufT9UigozTKvB9UbWUcg=",
         "ref": "main",
-        "rev": "b2ad691ee4e04612a79177f0e8881051fcd0857b",
-        "revCount": 8,
+        "rev": "1d336476203479786b03c6fbfd976207d61e8eb4",
+        "revCount": 17,
         "type": "git",
         "url": "ssh://git@github.com/liqki/nix-private"
       },
@@ -124,22 +147,6 @@
       }
     },
     "nixpkgs_2": {
-      "locked": {
-        "lastModified": 1782175435,
-        "narHash": "sha256-EMzXKmnOtBQ2MnvpiNOm7E+kOMvdPrIKaeg52Tip2Uk=",
-        "owner": "NixOS",
-        "repo": "nixpkgs",
-        "rev": "89570f24e97e614aa34aa9ab1c927b6578a43775",
-        "type": "github"
-      },
-      "original": {
-        "owner": "NixOS",
-        "ref": "nixpkgs-unstable",
-        "repo": "nixpkgs",
-        "type": "github"
-      }
-    },
-    "nixpkgs_3": {
       "locked": {
         "lastModified": 1783389287,
         "narHash": "sha256-0xIy4dVLqq47rA+mRy0hXDfjhQd4E5PoIns/RmB7nR4=",
@@ -181,11 +188,12 @@
     "root": {
       "inputs": {
         "catppuccin": "catppuccin",
+        "disko": "disko",
         "flake-parts": "flake-parts",
         "home-manager": "home-manager",
         "import-tree": "import-tree",
         "nix-private": "nix-private",
-        "nixpkgs": "nixpkgs_3",
+        "nixpkgs": "nixpkgs_2",
         "plasma-manager": "plasma-manager",
         "vicinae-extensions": "vicinae-extensions",
         "zen-browser": "zen-browser"
@@ -193,7 +201,10 @@
     },
     "sops-nix": {
       "inputs": {
-        "nixpkgs": "nixpkgs_2"
+        "nixpkgs": [
+          "nix-private",
+          "nixpkgs"
+        ]
       },
       "locked": {
         "lastModified": 1783174389,

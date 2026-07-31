@@ -11,6 +11,11 @@
 
     import-tree.url = "github:denful/import-tree";
 
+    disko = {
+      url = "github:nix-community/disko";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     home-manager = {
       url = "github:nix-community/home-manager/release-26.05";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -19,7 +24,10 @@
     catppuccin.url = "github:catppuccin/nix/release-26.05";
 
     # secrets and private configuration stored in a private flake
-    nix-private.url = "git+ssh://git@github.com/liqki/nix-private?ref=main";
+    nix-private = {
+      url = "git+ssh://git@github.com/liqki/nix-private?ref=main";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
     plasma-manager = {
       url = "github:nix-community/plasma-manager";

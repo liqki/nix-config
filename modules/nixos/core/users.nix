@@ -4,6 +4,7 @@
       config,
       primaryUser,
       fullName,
+      extraGroups,
       hashedPassword,
       ...
     }:
@@ -22,7 +23,8 @@
             extraGroups = [
               "wheel"
               "networkmanager"
-            ];
+            ]
+            ++ extraGroups;
 
             hashedPassword = hashedPassword;
           };

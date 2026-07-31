@@ -38,9 +38,6 @@
           zstyle ':fzf-tab:complete:cd:*' fzf-preview 'eza -1 --color=always $realpath'
           zstyle ':fzf-tab:complete:ls:*' fzf-preview 'cat $realpath'
 
-          # use rbw's ssh-agent socket for ssh-agent
-          export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/rbw/ssh-agent-socket"
-
           eval "$(direnv hook zsh)"
         '';
 

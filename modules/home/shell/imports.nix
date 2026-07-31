@@ -5,7 +5,6 @@
     direnv
     fzf
     git
-    rbw
     ssh
     tmux
     zoxide

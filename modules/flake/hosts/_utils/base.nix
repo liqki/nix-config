@@ -28,8 +28,18 @@ in
       default = "Leon";
     };
 
+    extraGroups = mkOption {
+      type = with types; listOf str;
+      default = [ ];
+    };
+
     hashedPassword = mkOption {
       type = types.str;
+    };
+
+    sshKeys = mkOption {
+      type = with types; listOf str;
+      default = [ ];
     };
 
     specialArgs = mkOption {
@@ -59,7 +69,13 @@ in
     };
     specialArgs = {
       inherit inputs;
-      inherit (config) primaryUser fullName hashedPassword;
+      inherit (config)
+        primaryUser
+        fullName
+        extraGroups
+        hashedPassword
+        sshKeys
+        ;
     };
   };
 }

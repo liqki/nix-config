@@ -1,2 +1,8 @@
+.direnv
+
+# vm testing
 result
 *.qcow2
+
+# terraform
+.terraform
