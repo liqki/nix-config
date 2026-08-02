@@ -1,0 +1,65 @@
+{
+  flake.modules.nixos.caddy =
+    {
+      config,
+      lib,
+      primaryUser,
+      ...
+    }:
+
+    let
+      service = "caddy";
+      cfg = config.homelab.services.${service};
+    in
+    {
+      options.homelab.services.${service} = {
+        domain = lib.mkOption {
+          type = lib.types.str;
+          default = config.private.internal_domain;
+        };
+      };
+
+      config = {
+        networking.firewall.allowedTCPPorts = [
+          80
+          443
+        ];
+
+        security.acme = {
+          acceptTerms = true;
+          defaults.email = config.private.users.${primaryUser}.email;
+
+          certs.${cfg.domain} = {
+            reloadServices = [ "caddy.service" ];
+            domain = cfg.domain;
+            extraDomainNames = [ "*.${cfg.domain}" ];
+
+            dnsProvider = "cloudflare";
+            dnsResolver = "1.1.1.1:53";
+            dnsPropagationCheck = true;
+
+            group = config.services.caddy.group;
+            environmentFile = config.sops.secrets.cloudflare_api_token.path;
+          };
+        };
+
+        services.caddy = {
+          enable = true;
+
+          globalConfig = ''
+            auto_https off
+          '';
+
+          virtualHosts = {
+            "http://${cfg.domain}".extraConfig = ''
+              redir https://{host}{uri}
+            '';
+
+            "http://*.${cfg.domain}".extraConfig = ''
+              redir https://{host}{uri}
+            '';
+          };
+        };
+      };
+    };
+}

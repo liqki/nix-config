@@ -33,6 +33,10 @@
               "editor.defaultFormatter" = "hashicorp.terraform";
             };
 
+            "[just]" = {
+              "editor.defaultFormatter" = "nefrob.vscode-just-syntax";
+            };
+
             # nix language support and formatting
             "[nix]" = {
               "editor.defaultFormatter" = "jnoortheen.nix-ide";
@@ -65,6 +69,7 @@
             hashicorp.terraform
             jnoortheen.nix-ide
             mkhl.direnv
+            nefrob.vscode-just-syntax
           ];
         };
       };
