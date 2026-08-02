@@ -13,6 +13,8 @@
       devShells.default = pkgs.mkShell {
         packages = with pkgs; [
           jq
+          just
+          just-lsp
           nil
           nixfmt
           (terraform.withPlugins (

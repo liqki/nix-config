@@ -74,7 +74,7 @@ flakeArgs: {
             }
           ];
           # about:config zen.keyboard.shortcuts.version
-          keyboardShortcutsVersion = 19;
+          keyboardShortcutsVersion = 20;
         };
 
         policies =
