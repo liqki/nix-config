@@ -1,7 +1,9 @@
-flakeArgs: {
+{ inputs, ... }:
+
+{
   flake.modules.homeManager.theme = {
     imports = [
-      flakeArgs.inputs.catppuccin.homeModules.catppuccin
+      inputs.catppuccin.homeModules.catppuccin
     ];
 
     catppuccin = {

@@ -17,6 +17,8 @@
         };
       };
 
+      # TODO: add ssh config with identities only to fix auth failures when using rbw agent
+
       home.sessionVariables = {
         # use rbw's ssh-agent socket for ssh-agent
         SSH_AUTH_SOCK = "$XDG_RUNTIME_DIR/rbw/ssh-agent-socket";

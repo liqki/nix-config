@@ -1,9 +1,11 @@
-flakeArgs: {
+{ inputs, ... }:
+
+{
   flake.modules.homeManager.home-manager =
     { primaryUser, ... }:
     {
       imports = [
-        flakeArgs.inputs.nix-private.homeModules.nix-private
+        inputs.nix-private.homeModules.nix-private
       ];
 
       programs.home-manager.enable = true;

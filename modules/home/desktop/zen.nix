@@ -1,8 +1,10 @@
-flakeArgs: {
+{ inputs, ... }:
+
+{
   flake.modules.homeManager.zen =
     { config, ... }:
     {
-      imports = [ flakeArgs.inputs.zen-browser.homeModules.twilight ];
+      imports = [ inputs.zen-browser.homeModules.twilight ];
 
       programs.zen-browser = {
         enable = true;

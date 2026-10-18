@@ -1,7 +1,9 @@
-flakeArgs: {
+{ inputs, ... }:
+
+{
   flake.modules.nixos.misc = {
     imports = [
-      flakeArgs.inputs.nix-private.nixosModules.nix-private
+      inputs.nix-private.nixosModules.nix-private
     ];
 
     networking.networkmanager.enable = true;

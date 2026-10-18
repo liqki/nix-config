@@ -1,4 +1,6 @@
-flakeArgs: {
+{ inputs, ... }:
+
+{
   flake.modules.homeManager.vicinae =
     { pkgs, ... }:
     {
@@ -45,7 +47,7 @@ flakeArgs: {
           };
         };
 
-        extensions = with flakeArgs.inputs.vicinae-extensions.packages.${pkgs.stdenv.hostPlatform.system}; [
+        extensions = with inputs.vicinae-extensions.packages.${pkgs.stdenv.hostPlatform.system}; [
           # bluetooth
           nix
           port-killer

@@ -1,4 +1,6 @@
-flakeArgs: {
+{ inputs, ... }:
+
+{
   flake.modules.homeManager.plasma =
     { pkgs, ... }:
     let
@@ -8,7 +10,7 @@ flakeArgs: {
       };
     in
     {
-      imports = [ flakeArgs.inputs.plasma-manager.homeModules.plasma-manager ];
+      imports = [ inputs.plasma-manager.homeModules.plasma-manager ];
 
       programs.plasma = {
         enable = true;

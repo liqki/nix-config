@@ -28,6 +28,26 @@ resource "proxmox_download_file" "debian_cloud" {
   overwrite = false
 }
 
+# hardware mapping for the intel igpu for passthrough to the proxmox vms
+resource "proxmox_hardware_mapping_pci" "intel_igpu" {
+  name = "intel-igpu"
+
+  map = [
+    for host in local.proxmox_hosts : {
+      node         = host.pve_node
+      path         = host.igpu.path
+      id           = host.igpu.id
+      subsystem_id = host.igpu.subsystem_id
+      iommu_group  = host.igpu.iommu_group
+    }
+    if try(host.igpu.enabled, false)
+    && try(host.igpu.path, "") != ""
+    && try(host.igpu.id, "") != ""
+    && try(host.igpu.subsystem_id, "") != ""
+    && try(host.igpu.iommu_group, "") != ""
+  ]
+}
+
 # create proxmox vms for each proxmox host
 resource "proxmox_virtual_environment_vm" "vm" {
   for_each = local.proxmox_hosts
@@ -69,6 +89,16 @@ resource "proxmox_virtual_environment_vm" "vm" {
   bios    = "ovmf"
   efi_disk {
     datastore_id = "local-zfs"
+  }
+
+  dynamic "hostpci" {
+    for_each = try(each.value.igpu.enabled, false) ? [1] : []
+
+    content {
+      device  = "hostpci0"
+      mapping = proxmox_hardware_mapping_pci.intel_igpu.name
+      pcie    = true
+    }
   }
 
   initialization {

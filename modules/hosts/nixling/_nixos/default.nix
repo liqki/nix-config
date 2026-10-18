@@ -3,10 +3,14 @@ let
 in
 {
   imports = [
-    ./disko.nix
+    # ./disko.nix
+    ./proxmox.nix
   ];
 
-  hardware.facter.reportPath = ./facter.json;
+  # TODO: remove disko and facter after testing
+  # TODO: update to grub and seabios
+
+  # hardware.facter.reportPath = ./facter.json;
 
   networking = {
     interfaces.eth0 = {
@@ -21,12 +25,13 @@ in
       address = hostJson.gateway;
       interface = "eth0";
     };
+    nameservers = [
+      hostJson.gateway
+      "1.1.1.1"
+    ];
   };
 
   security.sudo.wheelNeedsPassword = false;
-
-  # qemu guest agent for better integration with the proxmox host
-  services.qemuGuest.enable = true;
 
   system.stateVersion = "26.05";
 }

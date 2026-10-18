@@ -1,7 +1,15 @@
+{ inputs, ... }:
+
 {
   flake.modules.nixos.nix =
-    { primaryUser, ... }:
+    { pkgs, primaryUser, ... }:
     {
+      # allow using unstable packages for certain services
+      _module.args.pkgsUnstable = import inputs.nixpkgs-unstable {
+        system = pkgs.stdenv.hostPlatform.system;
+        config = pkgs.config;
+      };
+
       nixpkgs.config = {
         allowUnfree = true;
       };

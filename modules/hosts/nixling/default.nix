@@ -16,12 +16,16 @@ in
     ];
 
     modules = [
+      "${inputs.nixpkgs}/nixos/modules/virtualisation/proxmox-image.nix"
+
       ./_nixos
     ]
     ++ (with config.flake.modules.nixos; [
       server
 
       caddy
+      immich
+      pocket-id
     ])
     ++ [
       {

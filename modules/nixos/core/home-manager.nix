@@ -1,4 +1,6 @@
-flakeArgs: {
+flakeArgs:
+
+{
   flake.modules.nixos.home-manager =
     { config, primaryUser, ... }:
     let

@@ -44,7 +44,7 @@ update:
     nix flake update
 
 check:
-    nix flake check --all-systems --no-build
+    nix flake check
 
 clean:
     sudo nix-collect-garbage -d && nix-collect-garbage -d
