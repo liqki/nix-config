@@ -4,6 +4,7 @@
       config,
       lib,
       primaryUser,
+      private,
       ...
     }:
 
@@ -15,11 +16,18 @@
       options.homelab.services.${service} = {
         domain = lib.mkOption {
           type = lib.types.str;
-          default = config.private.internal_domain;
+          default = private.internal_domain;
         };
       };
 
       config = {
+        sops.secrets = {
+          "cloudflare_api_token" = {
+            owner = config.services.caddy.user;
+            group = config.services.caddy.group;
+          };
+        };
+
         networking.firewall.allowedTCPPorts = [
           80
           443
@@ -27,7 +35,7 @@
 
         security.acme = {
           acceptTerms = true;
-          defaults.email = config.private.users.${primaryUser}.email;
+          defaults.email = private.users.${primaryUser}.email;
 
           certs.${cfg.domain} = {
             reloadServices = [ "caddy.service" ];

@@ -2,7 +2,7 @@
 
 {
   flake.modules.homeManager.zen =
-    { config, ... }:
+    { private, ... }:
     {
       imports = [ inputs.zen-browser.homeModules.twilight ];
 
@@ -39,13 +39,13 @@
           pins = {
             "Proxmox" = {
               id = "proxmox";
-              url = "https://${config.private.internal_domain}";
+              url = "https://${private.internal_domain}";
               position = 0;
               isEssential = true;
             };
             "Forgejo" = {
               id = "forgejo";
-              url = "https://git.${config.private.internal_domain}";
+              url = "https://git.${private.internal_domain}";
               position = 1;
               isEssential = true;
             };

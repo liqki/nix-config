@@ -1,11 +1,5 @@
-{ inputs, ... }:
-
 {
   flake.modules.nixos.misc = {
-    imports = [
-      inputs.nix-private.nixosModules.nix-private
-    ];
-
     networking.networkmanager.enable = true;
 
     time.timeZone = "Europe/Berlin";

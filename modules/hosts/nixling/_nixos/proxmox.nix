@@ -5,7 +5,6 @@
   proxmox.qemuConf = {
     name = "nixling";
 
-    cpu = "host";
     cores = 2;
     memory = 8192;
     bootSize = "512M";

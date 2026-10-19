@@ -28,8 +28,5 @@
     { device = "/dev/disk/by-uuid/0ca96fda-cd75-4b7f-95b5-b838b1d36629"; }
   ];
 
-  # TODO: remove once secrets are correctly scoped
-  users.groups.smtp = { };
-
   system.stateVersion = "26.05";
 }

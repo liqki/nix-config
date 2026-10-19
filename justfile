@@ -4,6 +4,9 @@ default:
 rebuild:
     sudo nixos-rebuild switch --flake .
 
+test:
+    sudo nixos-rebuild test --flake .
+
 # inspired by https://github.com/eh8/chenglab/blob/main/.justfile
 deploy host local_build="true" user="leon":
     #!/usr/bin/env bash

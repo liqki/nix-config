@@ -27,6 +27,7 @@
     # secrets and private configuration stored in a private flake
     nix-private = {
       url = "git+ssh://git@github.com/liqki/nix-private?ref=main";
+      # url = "path:/home/leon/code/nix/nix-private"; # used for local development
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -34,6 +35,11 @@
       url = "github:nix-community/plasma-manager";
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.home-manager.follows = "home-manager";
+    };
+
+    sops-nix = {
+      url = "github:Mic92/sops-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
 
     vicinae-extensions = {

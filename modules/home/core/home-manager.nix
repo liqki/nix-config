@@ -5,7 +5,7 @@
     { primaryUser, ... }:
     {
       imports = [
-        inputs.nix-private.homeModules.nix-private
+        inputs.sops-nix.homeManagerModules.sops
       ];
 
       programs.home-manager.enable = true;

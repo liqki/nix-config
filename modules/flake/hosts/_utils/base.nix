@@ -42,6 +42,18 @@ in
       default = [ ];
     };
 
+    sopsKey = mkOption {
+      type = types.enum [
+        "ssh"
+        "age"
+      ];
+      default = "ssh";
+      description = ''
+        Identity source for sops-nix: "ssh" uses the SSH host key,
+        while "age" uses a dedicated age key file.
+      '';
+    };
+
     specialArgs = mkOption {
       type = with types; attrsOf anything;
       default = { };
@@ -69,12 +81,15 @@ in
     };
     specialArgs = {
       inherit inputs;
+      private = inputs.nix-private.lib.private;
+      nix-private = inputs.nix-private;
       inherit (config)
         primaryUser
         fullName
         extraGroups
         hashedPassword
         sshKeys
+        sopsKey
         ;
     };
   };

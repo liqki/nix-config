@@ -31,6 +31,17 @@
       };
 
       config = {
+        sops.secrets = {
+          "immich/oidc_client_id" = {
+            owner = config.services.immich.user;
+            group = config.services.immich.group;
+          };
+          "immich/oidc_client_secret" = {
+            owner = config.services.immich.user;
+            group = config.services.immich.group;
+          };
+        };
+
         systemd.tmpfiles.rules = [ "d ${cfg.mediaDir} 0775 ${service} ${service} - -" ];
 
         users.users.immich.extraGroups = [

@@ -11,6 +11,7 @@
     packages
     security
     shell
+    sops
     users
   ];
 }

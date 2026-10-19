@@ -115,15 +115,14 @@
       "inputs": {
         "nixpkgs": [
           "nixpkgs"
-        ],
-        "sops-nix": "sops-nix"
+        ]
       },
       "locked": {
-        "lastModified": 1786287999,
-        "narHash": "sha256-VDmi8OKBzGgXR7VMIGvx+cQ6gcrmL8cS4rcrP2+H3Nc=",
+        "lastModified": 1792425337,
+        "narHash": "sha256-rK1F1nkhYVWuS6ZkG6puPv5rjJEINbz7xw5fmIE3Wfs=",
         "ref": "main",
-        "rev": "2bdf64f526a0d7fbf5be85cc2d8b90a2f775e49a",
-        "revCount": 26,
+        "rev": "2f0f10f1ea5c26f24d7f32b292f6981d19f9e35f",
+        "revCount": 29,
         "type": "git",
         "url": "ssh://git@github.com/liqki/nix-private"
       },
@@ -212,6 +211,7 @@
         "nixpkgs": "nixpkgs_2",
         "nixpkgs-unstable": "nixpkgs-unstable",
         "plasma-manager": "plasma-manager",
+        "sops-nix": "sops-nix",
         "vicinae-extensions": "vicinae-extensions",
         "zen-browser": "zen-browser"
       }
@@ -219,16 +219,15 @@
     "sops-nix": {
       "inputs": {
         "nixpkgs": [
-          "nix-private",
           "nixpkgs"
         ]
       },
       "locked": {
-        "lastModified": 1783174389,
-        "narHash": "sha256-aCWC8ngycU7OdJrU2+Je3qf+1a2ykuBvpPhZT/9tXMc=",
+        "lastModified": 1792056300,
+        "narHash": "sha256-YU1LjDe1o2Ymg5zEiCHbmMXLkDCtxHQRiVqZ3nC5GGk=",
         "owner": "Mic92",
         "repo": "sops-nix",
-        "rev": "f1406619a3884cd5c47992a70b8b35c9c0fcb4c9",
+        "rev": "44931708c62937c2b1bf7953902989fa5bb9ee1b",
         "type": "github"
       },
       "original": {

@@ -1,9 +1,9 @@
 {
   flake.modules.homeManager.rbw =
     {
-      config,
       pkgs,
       primaryUser,
+      private,
       ...
     }:
     {
@@ -11,8 +11,8 @@
         enable = true;
 
         settings = {
-          base_url = "https://vaultwarden.${config.private.internal_domain}";
-          email = config.private.users.${primaryUser}.email;
+          base_url = "https://vaultwarden.${private.internal_domain}";
+          email = private.users.${primaryUser}.email;
           pinentry = pkgs.pinentry-qt;
         };
       };

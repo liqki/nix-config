@@ -1,10 +1,14 @@
 { config, inputs, ... }:
 
+let
+  private = inputs.nix-private.lib.private;
+in
 {
   nixosHosts.nixda = {
     primaryUser = "leon";
     fullName = "Leon";
-    hashedPassword = inputs.nix-private.lib.private.hosts.nixda.password;
+    hashedPassword = private.hosts.nixda.password;
+    sopsKey = "age";
     system = "x86_64-linux";
 
     modules = [
@@ -16,11 +20,12 @@
       tailscale
     ]);
 
-    homeManagerModules =
-      [ ]
-      ++ (with config.flake.modules.homeManager; [
-        desktop
-        rbw
-      ]);
+    homeManagerModules = [
+      ./_home
+    ]
+    ++ (with config.flake.modules.homeManager; [
+      desktop
+      rbw
+    ]);
   };
 }

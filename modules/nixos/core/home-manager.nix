@@ -2,7 +2,13 @@ flakeArgs:
 
 {
   flake.modules.nixos.home-manager =
-    { config, primaryUser, ... }:
+    {
+      config,
+      nix-private,
+      primaryUser,
+      private,
+      ...
+    }:
     let
       inherit (config.networking) hostName;
     in
@@ -25,7 +31,7 @@ flakeArgs:
 
         extraSpecialArgs = {
           inherit (flakeArgs) inputs;
-          inherit primaryUser;
+          inherit nix-private primaryUser private;
           configName = "nixos_${hostName}";
         };
       };
