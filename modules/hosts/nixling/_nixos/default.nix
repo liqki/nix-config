@@ -1,35 +1,16 @@
-let
-  hostJson = builtins.fromJSON (builtins.readFile ../host.tf.json);
-in
+{ lib, ... }:
+
 {
   imports = [
-    # ./disko.nix
-    ./proxmox.nix
+    ./reverse-proxy.nix
   ];
 
-  # TODO: remove disko and facter after testing
-  # TODO: update to grub and seabios
+  boot.loader.systemd-boot.enable = lib.mkForce false;
 
-  # hardware.facter.reportPath = ./facter.json;
+  proxmoxLXC.manageHostName = true;
 
-  networking = {
-    interfaces.eth0 = {
-      ipv4.addresses = [
-        {
-          address = hostJson.ipv4;
-          prefixLength = 24;
-        }
-      ];
-    };
-    defaultGateway = {
-      address = hostJson.gateway;
-      interface = "eth0";
-    };
-    nameservers = [
-      hostJson.gateway
-      "1.1.1.1"
-    ];
-  };
+  # wpa_supplicant breaks rebuilding on lxc containers
+  networking.wireless.enable = lib.mkForce false;
 
   security.sudo.wheelNeedsPassword = false;
 

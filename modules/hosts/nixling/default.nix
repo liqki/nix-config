@@ -16,7 +16,7 @@ in
     ];
 
     modules = [
-      "${inputs.nixpkgs}/nixos/modules/virtualisation/proxmox-image.nix"
+      "${inputs.nixpkgs}/nixos/modules/virtualisation/proxmox-lxc.nix"
 
       ./_nixos
     ]
@@ -24,26 +24,13 @@ in
       server
 
       caddy
-      immich
-      pocket-id
+      # immich
+      # pocket-id
     ])
     ++ [
       {
         homelab.services.caddy.domain = domain;
-
-        # reverse proxy for proxmox host
-        services.caddy.virtualHosts."${domain}" = {
-          useACMEHost = domain;
-          extraConfig = ''
-            reverse_proxy https://192.168.178.254:8006 {
-              transport http {
-                tls_insecure_skip_verify
-              }
-            }
-          '';
-        };
       }
     ];
-
   };
 }

@@ -13,7 +13,7 @@ deploy host local_build="true" user="leon":
     set -euo pipefail
 
     # used to extract the host ip from the host definition file
-    host_file="./modules/hosts/{{ host }}/host.tf.json"
+    host_file="./modules/hosts/{{ host }}/host.json"
 
     if [[ ! -f "$host_file" ]]; then
         echo "Error: host definition not found: $host_file" >&2
@@ -51,3 +51,9 @@ check:
 
 clean:
     sudo nix-collect-garbage -d && nix-collect-garbage -d
+
+build-lxc host:
+    nixos-rebuild build-image --image-variant proxmox-lxc --flake .#{{ host }}
+    mkdir -p images/
+    cp --reflink=auto result/tarball/*.tar.xz images/{{ host }}.tar.xz
+    rm result

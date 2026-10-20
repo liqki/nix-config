@@ -37,16 +37,30 @@ variable "pve_api_token" {
   type = string
 }
 
-variable "pve_ssh_username" {
+variable "pve_testing_endpoint" {
   type = string
 }
 
+variable "pve_testing_api_token" {
+  type = string
+}
+
+# provider "proxmox" {
+#   alias     = "pve"
+#   endpoint  = var.pve_endpoint
+#   api_token = var.pve_api_token
+#   insecure  = true
+#   ssh {
+#     agent = true
+#   }
+# }
+
 provider "proxmox" {
-  endpoint  = var.pve_endpoint
-  api_token = var.pve_api_token
+  alias     = "pve-testing"
+  endpoint  = var.pve_testing_endpoint
+  api_token = var.pve_testing_api_token
   insecure  = true
   ssh {
-    agent    = true
-    username = var.pve_ssh_username
+    agent = true
   }
 }

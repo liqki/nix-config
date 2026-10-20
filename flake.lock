@@ -118,11 +118,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1792425337,
-        "narHash": "sha256-rK1F1nkhYVWuS6ZkG6puPv5rjJEINbz7xw5fmIE3Wfs=",
+        "lastModified": 1792528481,
+        "narHash": "sha256-YZpxANggrIAAzOd2d2zuWQbrxpla4H7hje60AhCzfuk=",
         "ref": "main",
-        "rev": "2f0f10f1ea5c26f24d7f32b292f6981d19f9e35f",
-        "revCount": 29,
+        "rev": "f40df7a39f2ca3b1deafb1d0a055375921482e26",
+        "revCount": 31,
         "type": "git",
         "url": "ssh://git@github.com/liqki/nix-private"
       },
