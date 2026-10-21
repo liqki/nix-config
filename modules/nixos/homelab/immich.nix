@@ -24,6 +24,18 @@
           default = service;
         };
 
+        uid = lib.mkOption {
+          type = lib.types.nullOr lib.types.int;
+          default = null;
+          description = "Optional fixed UID for the Immich service user.";
+        };
+
+        gid = lib.mkOption {
+          type = lib.types.nullOr lib.types.int;
+          default = cfg.uid;
+          description = "Optional fixed GID for the Immich service group.";
+        };
+
         renderDevice = lib.mkOption {
           type = lib.types.str;
           default = "/dev/dri/renderD128";
@@ -42,12 +54,27 @@
           };
         };
 
-        systemd.tmpfiles.rules = [ "d ${cfg.mediaDir} 0775 ${service} ${service} - -" ];
+        # static ids are needed for bindmount permissions
+        users = {
+          users.${config.services.immich.user} = {
+            extraGroups = [
+              "video"
+              "render"
+            ];
+          }
+          // lib.optionalAttrs (cfg.uid != null) {
+            uid = cfg.uid;
+          };
 
-        users.users.immich.extraGroups = [
-          "video"
-          "render"
-        ];
+          groups.${config.services.immich.group} = lib.mkIf (cfg.gid != null) {
+            gid = cfg.gid;
+          };
+        };
+
+        # users.users.immich.extraGroups = [
+        #   "video"
+        #   "render"
+        # ];
 
         services.immich = {
           enable = true;

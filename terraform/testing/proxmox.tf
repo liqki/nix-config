@@ -1,10 +1,4 @@
-locals {
-  gateway = "192.168.178.1"
-}
-
 resource "proxmox_virtual_environment_container" "nixling" {
-  provider = proxmox.pve-testing
-
   node_name    = "pve-testing"
   vm_id        = 999
   unprivileged = true
@@ -15,7 +9,7 @@ resource "proxmox_virtual_environment_container" "nixling" {
     ip_config {
       ipv4 {
         address = "192.168.178.246/24"
-        gateway = local.gateway
+        gateway = "192.168.178.1"
       }
     }
   }
@@ -34,9 +28,14 @@ resource "proxmox_virtual_environment_container" "nixling" {
     size         = 20
   }
 
-  # mount_point {
+  # TODO: currently not working as needed, see https://github.com/bpg/terraform-provider-proxmox/issues/3028
+  # instead use the following (temporarily comment out the mount_point block):
+  # pct set 100 -mp0 /srv/immich,mp=/mnt/immich
 
-  # }
+  mount_point {
+    volume = "/srv/immich"
+    path   = "/mnt/immich"
+  }
 
   features {
     nesting = true

@@ -4,7 +4,7 @@
   perSystem =
     { system, ... }:
     let
-      pkgs = import inputs.nixpkgs {
+      pkgs = import inputs.nixpkgs-unstable {
         inherit system;
         config.allowUnfree = true;
       };
@@ -19,9 +19,10 @@
           nixfmt
           (terraform.withPlugins (
             p: with p; [
-              hashicorp_null
-              hashicorp_external
               bpg_proxmox
+              hashicorp_external
+              hashicorp_null
+              trozz_pocketid
             ]
           ))
           tflint

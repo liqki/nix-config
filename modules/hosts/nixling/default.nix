@@ -24,12 +24,17 @@ in
       server
 
       caddy
-      # immich
-      # pocket-id
+      immich
+      pocket-id
     ])
     ++ [
       {
         homelab.services.caddy.domain = domain;
+
+        homelab.services.immich = {
+          mediaDir = "/mnt/immich";
+          uid = 1201;
+        };
       }
     ];
   };

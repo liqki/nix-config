@@ -114,15 +114,15 @@
     "nix-private": {
       "inputs": {
         "nixpkgs": [
-          "nixpkgs"
+          "nixpkgs-unstable"
         ]
       },
       "locked": {
-        "lastModified": 1792528481,
-        "narHash": "sha256-YZpxANggrIAAzOd2d2zuWQbrxpla4H7hje60AhCzfuk=",
+        "lastModified": 1792595399,
+        "narHash": "sha256-vDSeu7H3SYQEg+5Le0KjNieqkIjmtllEUFeDk4pLUhg=",
         "ref": "main",
-        "rev": "f40df7a39f2ca3b1deafb1d0a055375921482e26",
-        "revCount": 31,
+        "rev": "4673478684a0cdc387b4f3722b7d4a994d6ec00f",
+        "revCount": 35,
         "type": "git",
         "url": "ssh://git@github.com/liqki/nix-private"
       },
@@ -147,11 +147,11 @@
     },
     "nixpkgs-unstable": {
       "locked": {
-        "lastModified": 1789785513,
-        "narHash": "sha256-B44WL6h0XoLjJ41bUPJk0X5SDinLCII//6EcBLXKiJ0=",
+        "lastModified": 1792502884,
+        "narHash": "sha256-IoNisKcGbUjdd45qCqywGMCYmZ5EnkxezvLII0FWwNA=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "20b1ddd1aa5ace70c9468305030aa4f9ef79671b",
+        "rev": "02c087f3fe673c9e317f206a627cb6b910336dbe",
         "type": "github"
       },
       "original": {

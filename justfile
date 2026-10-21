@@ -57,3 +57,9 @@ build-lxc host:
     mkdir -p images/
     cp --reflink=auto result/tarball/*.tar.xz images/{{ host }}.tar.xz
     rm result
+
+tf *args:
+    @cd terraform/testing && terraform {{ args }}
+
+tf-prod *args:
+    @cd terraform/prod && terraform {{ args }}

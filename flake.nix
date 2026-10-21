@@ -28,7 +28,7 @@
     nix-private = {
       url = "git+ssh://git@github.com/liqki/nix-private?ref=main";
       # url = "path:/home/leon/code/nix/nix-private"; # used for local development
-      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
 
     plasma-manager = {
