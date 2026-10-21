@@ -25,6 +25,7 @@ in
 
       caddy
       immich
+      opencloud
       pocket-id
     ])
     ++ [
@@ -34,6 +35,11 @@ in
         homelab.services.immich = {
           mediaDir = "/mnt/immich";
           uid = 1201;
+        };
+
+        homelab.services.opencloud = {
+          mediaDir = "/mnt/opencloud";
+          uid = 1202;
         };
       }
     ];

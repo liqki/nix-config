@@ -1,10 +1,6 @@
 { lib, ... }:
 
 {
-  imports = [
-    ./reverse-proxy.nix
-  ];
-
   boot.loader.systemd-boot.enable = lib.mkForce false;
 
   proxmoxLXC.manageHostName = true;

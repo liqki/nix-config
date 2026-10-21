@@ -25,3 +25,8 @@ variable "immich_testing_url" {
   description = "URL of the Immich service"
   type        = string
 }
+
+variable "opencloud_testing_url" {
+  description = "URL of the OpenCloud service"
+  type        = string
+}

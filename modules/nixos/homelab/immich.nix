@@ -71,11 +71,6 @@
           };
         };
 
-        # users.users.immich.extraGroups = [
-        #   "video"
-        #   "render"
-        # ];
-
         services.immich = {
           enable = true;
           package = pkgsUnstable.immich;

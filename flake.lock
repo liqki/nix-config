@@ -118,18 +118,14 @@
         ]
       },
       "locked": {
-        "lastModified": 1792595399,
-        "narHash": "sha256-vDSeu7H3SYQEg+5Le0KjNieqkIjmtllEUFeDk4pLUhg=",
-        "ref": "main",
-        "rev": "4673478684a0cdc387b4f3722b7d4a994d6ec00f",
-        "revCount": 35,
-        "type": "git",
-        "url": "ssh://git@github.com/liqki/nix-private"
+        "lastModified": 1792599759,
+        "narHash": "sha256-Wi+4NiyPwU9UG2Beg4r0vKnzFsWOKttl91IjXGucXzw=",
+        "path": "/home/leon/code/nix/nix-private",
+        "type": "path"
       },
       "original": {
-        "ref": "main",
-        "type": "git",
-        "url": "ssh://git@github.com/liqki/nix-private"
+        "path": "/home/leon/code/nix/nix-private",
+        "type": "path"
       }
     },
     "nixpkgs": {

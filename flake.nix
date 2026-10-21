@@ -26,8 +26,8 @@
 
     # secrets and private configuration stored in a private flake
     nix-private = {
-      url = "git+ssh://git@github.com/liqki/nix-private?ref=main";
-      # url = "path:/home/leon/code/nix/nix-private"; # used for local development
+      # url = "git+ssh://git@github.com/liqki/nix-private?ref=main";
+      url = "path:/home/leon/code/nix/nix-private"; # used for local development
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
 

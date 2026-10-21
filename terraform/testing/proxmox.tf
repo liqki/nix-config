@@ -28,13 +28,19 @@ resource "proxmox_virtual_environment_container" "nixling" {
     size         = 20
   }
 
-  # TODO: currently not working as needed, see https://github.com/bpg/terraform-provider-proxmox/issues/3028
+  # TODO: bindmounts currently not working as needed, see https://github.com/bpg/terraform-provider-proxmox/issues/3028
   # instead use the following (temporarily comment out the mount_point block):
-  # pct set 100 -mp0 /srv/immich,mp=/mnt/immich
 
+  # pct set 999 -mp0 /srv/immich,mp=/mnt/immich
   mount_point {
     volume = "/srv/immich"
     path   = "/mnt/immich"
+  }
+
+  # pct set 999 -mp1 /srv/opencloud,mp=/mnt/opencloud
+  mount_point {
+    volume = "/srv/opencloud"
+    path   = "/mnt/opencloud"
   }
 
   features {
