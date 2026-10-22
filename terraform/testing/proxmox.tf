@@ -43,6 +43,13 @@ resource "proxmox_virtual_environment_container" "nixling" {
     path   = "/mnt/opencloud"
   }
 
+  # needs root@pam auth, so set manually via the gui
+  device_passthrough {
+    path = "/dev/dri/renderD128"
+    gid  = 303
+    mode = "0660"
+  }
+
   features {
     nesting = true
   }
