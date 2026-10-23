@@ -25,6 +25,7 @@ in
 
       caddy
       immich
+      jellyfin
       opencloud
       pocket-id
     ])
@@ -40,6 +41,11 @@ in
         homelab.services.opencloud = {
           mediaDir = "/mnt/opencloud";
           uid = 1202;
+        };
+
+        homelab.services.jellyfin = {
+          mediaDir = "/mnt/jellyfin";
+          uid = 1203;
         };
       }
     ];

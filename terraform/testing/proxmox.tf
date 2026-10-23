@@ -28,6 +28,10 @@ resource "proxmox_virtual_environment_container" "nixling" {
     size         = 20
   }
 
+  # zfs dataset creation for bindmounts:
+  # zfs create -o mountpoint=/srv/immich rpool/services/immich
+  # chown 101201:101201 /srv/immich
+
   # TODO: bindmounts currently not working as needed, see https://github.com/bpg/terraform-provider-proxmox/issues/3028
   # instead use the following (temporarily comment out the mount_point block):
 
@@ -41,6 +45,12 @@ resource "proxmox_virtual_environment_container" "nixling" {
   mount_point {
     volume = "/srv/opencloud"
     path   = "/mnt/opencloud"
+  }
+
+  # pct set 999 -mp2 /srv/jellyfin,mp=/mnt/jellyfin
+  mount_point {
+    volume = "/srv/jellyfin"
+    path   = "/mnt/jellyfin"
   }
 
   # needs root@pam auth, so set manually via the gui
