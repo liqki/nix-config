@@ -60,6 +60,11 @@ resource "proxmox_virtual_environment_container" "nixling" {
     mode = "0660"
   }
 
+  # needed for tailscale
+  device_passthrough {
+    path = "/dev/net/tun"
+  }
+
   features {
     nesting = true
   }

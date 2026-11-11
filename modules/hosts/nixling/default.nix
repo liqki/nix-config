@@ -23,6 +23,9 @@ in
     ++ (with config.flake.modules.nixos; [
       server
 
+      tailscale
+
+      borg
       caddy
       immich
       jellyfin
@@ -30,24 +33,41 @@ in
       pocket-id
     ])
     ++ [
-      {
-        homelab.services.caddy.domain = domain;
+      (
+        {
+          config,
+          ...
+        }:
+        {
+          sops.secrets = {
+            "tailscale/auth_key" = {
+              owner = "root";
+              group = "root";
+            };
+          };
 
-        homelab.services.immich = {
-          mediaDir = "/mnt/immich";
-          uid = 1201;
-        };
+          homelab.services.borg.timer = [ ];
 
-        homelab.services.opencloud = {
-          mediaDir = "/mnt/opencloud";
-          uid = 1202;
-        };
+          misc.services.tailscale.authKeyFile = config.sops.secrets."tailscale/auth_key".path;
 
-        homelab.services.jellyfin = {
-          mediaDir = "/mnt/jellyfin";
-          uid = 1203;
-        };
-      }
+          homelab.services.caddy.domain = domain;
+
+          homelab.services.immich = {
+            mediaDir = "/mnt/immich";
+            uid = 1201;
+          };
+
+          homelab.services.opencloud = {
+            mediaDir = "/mnt/opencloud";
+            uid = 1202;
+          };
+
+          homelab.services.jellyfin = {
+            mediaDir = "/mnt/jellyfin";
+            uid = 1203;
+          };
+        }
+      )
     ];
   };
 }

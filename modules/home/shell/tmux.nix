@@ -46,7 +46,8 @@
         set -g status-left-length 100
         set -g status-left ""
         set -g status-right "#{E:@catppuccin_status_application}"
-        set -ag status-right "#{E:@catppuccin_status_uptime}"
+        set -g @catppuccin_date_time_text " %H:%M"
+        set -ag status-right "#{E:@catppuccin_status_date_time}"
       '';
     };
 }

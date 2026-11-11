@@ -2,13 +2,17 @@
 
 {
   flake.modules.homeManager.zen =
-    { private, ... }:
+    { pkgsUnstable, private, ... }:
     {
       imports = [ inputs.zen-browser.homeModules.twilight ];
 
       programs.zen-browser = {
         enable = true;
         setAsDefaultBrowser = true;
+
+        nativeMessagingHosts = [
+          pkgsUnstable.bitwarden-desktop
+        ];
 
         profiles.default = {
           mods = [
@@ -75,8 +79,6 @@
               disabled = true;
             }
           ];
-          # about:config zen.keyboard.shortcuts.version
-          keyboardShortcutsVersion = 20;
         };
 
         policies =

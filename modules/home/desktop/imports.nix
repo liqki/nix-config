@@ -5,7 +5,6 @@
     alacritty
     onlyoffice
     plasma
-    theme
     vicinae
     vscode
     zen

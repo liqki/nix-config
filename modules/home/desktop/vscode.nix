@@ -1,9 +1,10 @@
 {
   flake.modules.homeManager.vscode =
-    { pkgs, ... }:
+    { pkgs, pkgsUnstable, ... }:
     {
       programs.vscode = {
         enable = true;
+        package = pkgsUnstable.vscode;
         mutableExtensionsDir = false;
 
         profiles.default = {
@@ -22,11 +23,13 @@
             "editor.formatOnSave" = true;
             "editor.defaultFormatter" = "esbenp.prettier-vscode";
             "editor.selectionHighlight" = false;
+            "editor.semanticHighlighting.enabled" = true;
             "editor.minimap.enabled" = false;
             "editor.fontFamily" = "Fira Code";
             "workbench.startupEditor" = "none";
             "git.enableSmartCommit" = true;
             "git.confirmSync" = false;
+            "terminal.integrated.minimumContrastRatio" = 1;
 
             # language formatting
             "[terraform]" = {
@@ -56,7 +59,7 @@
             "vsicons.dontShowNewVersionMessage" = true;
 
             # prevent automatic changes to settings.json
-            "extensions.autoUpdate" = false;
+            "extensions.autoUpdate" = "off";
             "extensions.autoCheckUpdates" = false;
             "update.mode" = "none";
             "settingsSync.enable" = false;

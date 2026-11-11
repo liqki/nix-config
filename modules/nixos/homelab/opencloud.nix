@@ -3,6 +3,7 @@
     {
       config,
       lib,
+      pkgs,
       pkgsUnstable,
       ...
     }:
@@ -12,6 +13,9 @@
       cfg = config.homelab.services.${service};
       baseDomain = config.homelab.services.caddy.domain;
       idpUrl = "https://${config.homelab.services.pocket-id.subdomain}.${baseDomain}";
+      sudo = "/run/wrappers/bin/sudo";
+      systemctl = "${pkgs.systemd}/bin/systemctl";
+      marker = "/tmp/opencloud-active";
     in
     {
       options.homelab.services.${service} = {
@@ -55,6 +59,29 @@
           groups.${config.services.opencloud.group} = lib.mkIf (cfg.gid != null) {
             gid = cfg.gid;
           };
+        };
+
+        homelab.services.borg = {
+          paths = [
+            "/etc/opencloud" # configuration files with secrets
+            cfg.mediaDir
+          ];
+
+          preHook = ''
+            if ${systemctl} is-active --quiet opencloud.service; then
+              ${pkgs.coreutils}/bin/touch ${marker}
+              ${sudo} -n ${systemctl} stop opencloud.service
+            else
+              ${pkgs.coreutils}/bin/rm -f ${marker}
+            fi
+          '';
+
+          postHook = ''
+            if [ -e ${marker} ]; then
+              ${pkgs.coreutils}/bin/rm -f ${marker}
+              ${sudo} -n ${systemctl} start opencloud.service
+            fi
+          '';
         };
 
         services.opencloud = {

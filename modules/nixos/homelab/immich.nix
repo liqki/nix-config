@@ -3,6 +3,7 @@
     {
       config,
       lib,
+      pkgs,
       pkgsUnstable,
       ...
     }:
@@ -11,6 +12,9 @@
       service = "immich";
       cfg = config.homelab.services.${service};
       baseDomain = config.homelab.services.caddy.domain;
+      sudo = "/run/wrappers/bin/sudo";
+      immichVersion = config.services.immich.package.version;
+      postgresVersion = config.services.postgresql.package.version;
     in
     {
       options.homelab.services.${service} = {
@@ -71,6 +75,36 @@
           };
         };
 
+        systemd.services."borgbackup-job-${config.networking.hostName}" = {
+          serviceConfig.ReadWritePaths = [
+            # required for the pg_dump
+            config.homelab.services.immich.mediaDir
+          ];
+        };
+
+        # TODO: `just check` is failing
+        # TODO: check backups (`borg list`)
+        homelab.services.borg = {
+          paths = [ cfg.mediaDir ];
+
+          preHook = ''
+            # remove old immich db dumps
+            ${sudo} ${pkgs.findutils}/bin/find ${cfg.mediaDir}/backups \
+              -maxdepth 1 \
+              -type f \
+              -name 'immich-db-backup-*.sql' \
+              -delete
+
+            ${sudo} -n -u ${config.services.immich.user} \
+              ${config.services.postgresql.package}/bin/pg_dump \
+              --username=${config.services.immich.user} \
+              ${config.services.immich.database.name} \
+              --clean \
+              --if-exists \
+              --file="${cfg.mediaDir}/backups/immich-db-backup-$(date +%Y%m%dT%H%M%S)-v${immichVersion}-pg${postgresVersion}.sql"
+          '';
+        };
+
         services.immich = {
           enable = true;
           package = pkgsUnstable.immich;
@@ -89,13 +123,14 @@
             backup = {
               database = {
                 cronExpression = "0 02 * * *";
-                enabled = true;
+                # db is dumped manually during borg backup
+                enabled = false;
                 keepLastAmount = 5;
               };
             };
 
             ffmpeg = {
-              accel = "vaapi";
+              accel = "qsv";
               accelDecode = true;
               acceptedAudioCodecs = [
                 "aac"
