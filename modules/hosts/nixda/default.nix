@@ -16,6 +16,7 @@ in
     ]
     ++ (with config.flake.modules.nixos; [
       desktop
+      docker
       laptop
       tailscale
     ]);
