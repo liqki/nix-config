@@ -21,7 +21,7 @@
             "explorer.confirmDragAndDrop" = false;
             "editor.stickyScroll.enabled" = false;
             "editor.formatOnSave" = true;
-            "editor.defaultFormatter" = "esbenp.prettier-vscode";
+            "editor.defaultFormatter" = "oxc.oxc-vscode";
             "editor.selectionHighlight" = false;
             "editor.semanticHighlighting.enabled" = true;
             "editor.minimap.enabled" = false;
@@ -58,6 +58,18 @@
             "update.showPostInstallInfo" = false;
             "vsicons.dontShowNewVersionMessage" = true;
 
+            "json.schemaDownload.trustedDomains" = {
+              "https://developer.microsoft.com/json-schemas/" = true;
+              "https://json-schema.org/" = true;
+              "https://json.schemastore.org/" = true;
+              "https://raw.githubusercontent.com/devcontainers/spec/" = true;
+              "https://raw.githubusercontent.com/microsoft/vscode/" = true;
+              "https://schemastore.azurewebsites.net/" = true;
+              "https://spec.openapis.org/" = true;
+              "https://turborepo.dev" = true;
+              "https://www.schemastore.org/" = true;
+            };
+
             # prevent automatic changes to settings.json
             "extensions.autoUpdate" = "off";
             "extensions.autoCheckUpdates" = false;
@@ -67,18 +79,31 @@
             "catppuccin.accentColor" = "mauve";
             "window.titleBarStyle" = "custom";
             "workbench.colorTheme" = "Catppuccin Mocha";
-            "workbench.iconTheme" = "catppuccin-mocha";
+            "workbench.iconTheme" = "vscode-icons";
           };
 
-          extensions = with pkgs.vscode-extensions; [
+          extensions = with pkgs.vscode-marketplace; [
             bierner.markdown-preview-github-styles
-            esbenp.prettier-vscode
+            bradlc.vscode-tailwindcss
             hashicorp.terraform
             jnoortheen.nix-ide
             mkhl.direnv
             nefrob.vscode-just-syntax
+            oxc.oxc-vscode
+            vscode-icons-team.vscode-icons
           ];
         };
       };
+
+      # use vscode-icons instead of catppuccin icons
+      catppuccin.vscode.profiles.default.icons = {
+        enable = false;
+      };
+
+      # formatting for nix
+      home.packages = with pkgs; [
+        nil
+        nixfmt
+      ];
     };
 }

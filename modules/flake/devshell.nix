@@ -15,8 +15,6 @@
           jq
           just
           just-lsp
-          nil
-          nixfmt
           (terraform.withPlugins (
             p: with p; [
               bpg_proxmox

@@ -77,6 +77,8 @@
                     "org.kde.plasma.notifications"
                     "org.kde.plasma.bluetooth"
                     "org.kde.plasma.brightness"
+                    "org.kde.merkuro.contact.applet"
+                    "vicinae"
                   ];
                 };
               }

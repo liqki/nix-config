@@ -23,7 +23,6 @@
           spacesForce = true;
           spaces = {
             "Default" = {
-              id = "default";
               position = 1000;
               theme = {
                 type = "gradient";
@@ -42,19 +41,16 @@
           pinsForceAction = "remove";
           pins = {
             "Proxmox" = {
-              id = "proxmox";
               url = "https://${private.internal_domain}";
               position = 0;
               isEssential = true;
             };
             "Forgejo" = {
-              id = "forgejo";
               url = "https://git.${private.internal_domain}";
               position = 1;
               isEssential = true;
             };
             "GitHub" = {
-              id = "github";
               url = "https://github.com";
               position = 2;
               isEssential = true;

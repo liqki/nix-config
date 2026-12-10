@@ -10,8 +10,14 @@
         config = pkgs.config;
       };
 
-      nixpkgs.config = {
-        allowUnfree = true;
+      nixpkgs = {
+        config = {
+          allowUnfree = true;
+        };
+
+        overlays = [
+          inputs.nix-vscode-extensions.overlays.default
+        ];
       };
 
       nix = {
