@@ -64,6 +64,10 @@
             "update.mode" = "none";
             "settingsSync.enable" = false;
             "telemetry.telemetryLevel" = "off";
+            "catppuccin.accentColor" = "mauve";
+            "window.titleBarStyle" = "custom";
+            "workbench.colorTheme" = "Catppuccin Mocha";
+            "workbench.iconTheme" = "catppuccin-mocha";
           };
 
           extensions = with pkgs.vscode-extensions; [

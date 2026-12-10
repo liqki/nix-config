@@ -316,7 +316,7 @@
               clientId._secret = config.sops.secrets."immich/oidc_client_id".path;
               clientSecret._secret = config.sops.secrets."immich/oidc_client_secret".path;
               defaultStorageQuota = null;
-              issuerUrl = "https://${config.homelab.services.pocket-id.subdomain}.${baseDomain}/.well-known/openid-configuration";
+              issuerUrl = "https://${config.homelab.services.pocket-id.domain}/.well-known/openid-configuration";
               mobileOverrideEnabled = false;
               mobileRedirectUri = "";
               profileSigningAlgorithm = "none";

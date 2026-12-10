@@ -19,6 +19,20 @@
           type = lib.types.str;
           default = "auth";
         };
+
+        overrideDomain = lib.mkOption {
+          type = lib.types.str;
+          default = null;
+          description = "Override the default subdomain for this service. If set, 
+            caddy will not create a virtual host for this service.";
+        };
+
+        domain = lib.mkOption {
+          type = lib.types.str;
+          readOnly = true;
+          default =
+            if cfg.overrideDomain != null then cfg.overrideDomain else "${cfg.subdomain}.${baseDomain}";
+        };
       };
 
       config = {
@@ -43,7 +57,7 @@
           };
 
           settings = {
-            APP_URL = "https://${cfg.subdomain}.${baseDomain}";
+            APP_URL = "https://${cfg.domain}";
             TRUST_PROXY = true;
             PORT = 1411;
             UI_CONFIG_DISABLED = true;
@@ -61,12 +75,15 @@
           };
         };
 
-        services.caddy.virtualHosts."${cfg.subdomain}.${baseDomain}" = {
-          useACMEHost = baseDomain;
-          extraConfig = ''
-            reverse_proxy 127.0.0.1:${toString config.services.pocket-id.settings.PORT}
-          '';
-        };
+        # only create a virtual host if the overrideDomain is not set
+        services.caddy.virtualHosts."${cfg.subdomain}.${baseDomain}" =
+          lib.mkIf (cfg.overrideDomain == null)
+            {
+              useACMEHost = baseDomain;
+              extraConfig = ''
+                reverse_proxy 127.0.0.1:${toString config.services.pocket-id.settings.PORT}
+              '';
+            };
       };
     };
 }

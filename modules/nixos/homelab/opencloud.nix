@@ -12,7 +12,7 @@
       service = "opencloud";
       cfg = config.homelab.services.${service};
       baseDomain = config.homelab.services.caddy.domain;
-      idpUrl = "https://${config.homelab.services.pocket-id.subdomain}.${baseDomain}";
+      idpUrl = "https://${config.homelab.services.pocket-id.domain}";
       sudo = "/run/wrappers/bin/sudo";
       systemctl = "${pkgs.systemd}/bin/systemctl";
       marker = "/tmp/opencloud-active";
@@ -27,6 +27,20 @@
         subdomain = lib.mkOption {
           type = lib.types.str;
           default = "cloud";
+        };
+
+        overrideDomain = lib.mkOption {
+          type = lib.types.str;
+          default = null;
+          description = "Override the default subdomain for this service. If set, 
+            caddy will not create a virtual host for this service.";
+        };
+
+        domain = lib.mkOption {
+          type = lib.types.str;
+          readOnly = true;
+          default =
+            if cfg.overrideDomain != null then cfg.overrideDomain else "${cfg.subdomain}.${baseDomain}";
         };
 
         uid = lib.mkOption {
@@ -87,7 +101,7 @@
         services.opencloud = {
           enable = true;
           package = pkgsUnstable.opencloud;
-          url = "https://${cfg.subdomain}.${baseDomain}";
+          url = "https://${cfg.domain}";
           stateDir = cfg.mediaDir;
 
           environment = {
@@ -122,11 +136,28 @@
           environmentFile = config.sops.secrets."opencloud/oidc_client_id".path;
         };
 
-        services.caddy.virtualHosts."${cfg.subdomain}.${baseDomain}" = {
-          useACMEHost = baseDomain;
+        # create a cert for the external domain if overrideDomain is set
+        security.acme.certs = lib.optionalAttrs (cfg.overrideDomain != null) {
+          ${cfg.domain} = {
+            reloadServices = [ "caddy.service" ];
+            domain = cfg.domain;
+
+            dnsProvider = "cloudflare";
+            dnsResolver = "1.1.1.1:53";
+            dnsPropagationCheck = true;
+
+            group = config.services.caddy.group;
+            environmentFile = config.sops.secrets.cloudflare_api_token.path;
+          };
+        };
+
+        # uses either the default internal subdomain or the external pangolin domain if overrideDomain is set
+        services.caddy.virtualHosts."${cfg.domain}" = {
+          useACMEHost = cfg.domain;
+
           extraConfig = ''
             header {
-                Content-Security-Policy "connect-src 'self' ${idpUrl} wss://${config.homelab.services.pocket-id.subdomain}.${baseDomain};"
+                Content-Security-Policy "connect-src 'self' ${idpUrl} wss://${config.homelab.services.pocket-id.domain};"
                 defer
             }
 
