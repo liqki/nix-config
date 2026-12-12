@@ -26,6 +26,7 @@ in
     ]
     ++ (with config.flake.modules.homeManager; [
       desktop
+      opencode
     ]);
   };
 }
