@@ -3,12 +3,25 @@
     {
       config,
       lib,
-      pkgsUnstable,
+      pkgs,
       private,
       ...
     }:
 
     let
+      newt = pkgs.fosrl-newt.overrideAttrs (
+        finalAttrs: _: {
+          version = "1.22.2";
+          src = pkgs.fetchFromGitHub {
+            owner = "fosrl";
+            repo = "newt";
+            tag = finalAttrs.version;
+            hash = "sha256-en7o/VKg5HTfzWs+lz+P+ahaugmzSxyi/NuBqsHj534=";
+          };
+          vendorHash = "sha256-6102OzGYL3esWPLTwh5ZRpJuskFxeeXqVxa1hLL7+oU=";
+        }
+      );
+
       geoblockingRules = [
         {
           action = "pass";
@@ -41,7 +54,7 @@
 
         services.newt = {
           enable = true;
-          package = pkgsUnstable.fosrl-newt;
+          package = newt;
 
           # format:
           # credentials = |

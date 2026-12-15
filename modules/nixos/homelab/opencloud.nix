@@ -127,6 +127,8 @@
             PROXY_ROLE_ASSIGNMENT_OIDC_CLAIM = "opencloud_role";
             GRAPH_ASSIGN_DEFAULT_USER_ROLE = "false";
             GRAPH_USERNAME_MATCH = "none";
+
+            WEB_OPTION_DISABLE_SPONSOR_LINK = "true";
           };
 
           # format:
@@ -144,7 +146,8 @@
 
             dnsProvider = "cloudflare";
             dnsResolver = "1.1.1.1:53";
-            dnsPropagationCheck = true;
+            dnsAuthoritativePropagationCheck = true;
+            dnsRecursivePropagationCheck = true;
 
             group = config.services.caddy.group;
             environmentFile = config.sops.secrets.cloudflare_api_token.path;

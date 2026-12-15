@@ -44,7 +44,8 @@
 
             dnsProvider = "cloudflare";
             dnsResolver = "1.1.1.1:53";
-            dnsPropagationCheck = true;
+            dnsAuthoritativePropagationCheck = true;
+            dnsRecursivePropagationCheck = true;
 
             group = config.services.caddy.group;
             environmentFile = config.sops.secrets.cloudflare_api_token.path;
